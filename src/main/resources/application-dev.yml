@@ -1,85 +1,9 @@
-# spring:
-#   application:
-#     name: docmind-backend
-
-#   datasource:
-#     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:docmind}
-#     username: ${DB_USER:postgres}
-#     password: ${DB_PASSWORD:postgres}
-
-#   jpa:
-#     hibernate:
-#       ddl-auto: update
-#     show-sql: true
-#     properties:
-#       hibernate:
-#         format_sql: true
-
-#   ai:
-#     openai:
-#       base-url: https://generativelanguage.googleapis.com/v1beta/openai/
-#       api-key: ${GEMINI_API_KEY:demo-key}
-#       chat:
-#         completions-path: /chat/completions
-#         options:
-#           model: ${GEMINI_CHAT_MODEL:gemini-3.7-flash}
-#           temperature: 0.2
-#       embedding:
-#         embeddings-path: /embeddings
-#         options:
-#           model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
-
-#     vectorstore:
-#       pgvector:
-#         index-type: HNSW
-#         distance-type: COSINE_DISTANCE
-#         dimensions: 768
-#         table-name: vector_store
-#         schema-name: public
-#         initialize-schema: true
-
-#   servlet:
-#     multipart:
-#       max-file-size: 25MB
-#       max-request-size: 50MB
-
-# app:
-#   rag:
-#     chunk-size: 700
-#     top-k: 5
-#     similarity-threshold: 0.0
-
-#   cors:
-#     allowed-origins: "*"
-#     allowed-methods: GET,POST,PUT,DELETE,OPTIONS
-#     allowed-headers: "*"
-
-# jwt:
-#   secret: ${JWT_SECRET:sdafasfasfasdhfojhascapfdaDHAfbashfabfashfasbfshfdasfhqf}
-#   expiration: 3600000
-
-# bootui:
-#   enabled: ON
-
-# logging:
-#   level:
-#     org:
-#       springframework:
-#         ai:
-#           chat:
-#             client:
-#               advisor: DEBUG
-
-# server:
-#   port: 8081
-
-
 spring:
   application:
     name: docmind-backend
 
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:docmind}
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5434}/${DB_NAME:docmind}?sslmode=${DB_SSLMODE:require}
     username: ${DB_USER:postgres}
     password: ${DB_PASSWORD:postgres}
 
