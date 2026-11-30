@@ -10,8 +10,11 @@ import type {
 } from '../types';
 import { useAuthStore } from '../store/authStore';
 
+const rawBaseUrl = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/+$/, '') || '';
+const apiOrigin = rawBaseUrl ? (rawBaseUrl.endsWith('/api/v1') ? rawBaseUrl.slice(0, -7) : rawBaseUrl) : '';
+const axiosBaseUrl = rawBaseUrl ? (rawBaseUrl.endsWith('/api/v1') ? rawBaseUrl : `${rawBaseUrl}/api/v1`) : '/api/v1';
 const api = axios.create({
-  baseURL: '/api/v1',
+  baseURL: axiosBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -118,7 +121,7 @@ export const chatApi = {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    const response = await fetch('/api/v1/chat/stream', {
+    const response = await fetch(`${apiOrigin}/api/v1/chat/stream`, {
       method: 'POST',
       headers,
       body: JSON.stringify(request),
