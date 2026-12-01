@@ -54,3 +54,9 @@ Upload documents, index vector embeddings in PostgreSQL (`pgvector`), and chat w
                                                                     │     Supabase Cloud PostgreSQL     │
                                                                     │     pgvector Vector Embeddings    │
                                                                     └───────────────────────────────────┘
+## 📑 Project Documentation & Walkthrough
+
+[![View Project PDF](https://img.shields.io/badge/View_Project_PDF-Google_Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1n5xJ7oUFRwUtTr_F8mX1EEvalNdcZqH0/preview)
+
+- 🔗 **[Open Full PDF Preview](https://drive.google.com/file/d/1n5xJ7oUFRwUtTr_F8mX1EEvalNdcZqH0/preview)**
+- ⬇️ **[Download / View on Google Drive](https://drive.google.com/file/d/1n5xJ7oUFRwUtTr_F8mX1EEvalNdcZqH0/view?usp=sharing)**
